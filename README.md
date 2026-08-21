@@ -1,30 +1,42 @@
-# rag-document-qa
-A document assistant that answers user questions based on the document
+# 📄 AI-помощник по документам (RAG Document Q&A)
 
-# How RAG works
-1.Break the document into small chunks
+Демо-приложение: загружаете документ (прайс, FAQ, договор, инструкцию) —
+бот отвечает на вопросы клиентов, используя **только содержимое этого документа**,
+без выдумок и «галлюцинаций».
 
-2.When a question comes up, find the right chunk
+**Живое демо:** [ссылка появится после деплоя]
 
-3.Send the question + the right chunk to Claude
+![demo](demo.gif)
 
-# Tech Stack
-Python,
+## Как это работает (для клиента)
 
-Anthropic
+1. Загружаете любой текстовый документ или PDF
+2. Задаёте вопрос обычным языком — как написал бы клиент
+3. Бот находит нужный фрагмент документа и отвечает на его основе
+4. Каждый ответ можно проверить — под ним раскрывается фрагмент-источник
 
-Architecture: RAG (Retrieval-Augmented Generation)
+Подходит для: FAQ на сайте, консультаций по прайсу, ответов на вопросы про
+условия доставки/гарантии, базы знаний поддержки.
 
-Embeddings: all-MiniLM-L6-v2 (via ChromaDB)
+Эта демо-версия — веб-чат. Точно так же логика оборачивается в Telegram-бота
+или встраивается в существующий сайт.
 
-# Example:
-Question: What happened in the Spain vs Cape Verde match?
+## Технический стек
 
-Answer: 
+- **Архитектура:** RAG (Retrieval-Augmented Generation)
+- **Эмбеддинги:** all-MiniLM-L6-v2 (через ChromaDB)
+- **LLM:** Claude (Anthropic API)
+- **Интерфейс:** Streamlit
 
-According to the text, the match ended in a **0:0 draw**.
+## Запуск локально
 
-This unexpected result is highlighted as an example of an upset that negatively affected bettors who had included Spain's victory in accumulator (parlay) bets, since the draw "wrecks the whole chain" of combined bets.
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-# Important!!!
-To run this yourself, add your Anthropic API key via Kaggle Secrets (Add-ons → Secrets) with the label ANTHROPIC_API_KEY.
+Понадобится свой Anthropic API key — вводится в интерфейсе, нигде не сохраняется.
+
+## Автор
+
+Ali Yusuf — [GitHub](https://github.com/alijusufmihinKing) · [LinkedIn](https://linkedin.com/in/ali-yusuf-mikhin-678242397)
