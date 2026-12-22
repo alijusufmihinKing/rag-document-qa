@@ -2,3 +2,4 @@ streamlit>=1.38
 chromadb>=0.5
 anthropic>=0.34
 pypdf>=4.0
+tokenizers<1.0
