@@ -6,6 +6,11 @@
 
 Открыть приложение: (https://rag-document-app-imuytne6awu4yckqpj8hu8.streamlit.app/)
 
+
+https://github.com/user-attachments/assets/6e370bf7-2925-4311-af9e-77a0bbdb6465
+
+
+
 ## Как это работает (для клиента)
 
 1. Загружаете любой текстовый документ или PDF
