@@ -42,7 +42,7 @@ def chunk_text(text: str, max_chars: int = 500) -> list[str]:
     return chunks
 
 
-@st.cache_resource(show_spinner=False)
+
 def get_chroma_collection(name: str = "doc_collection"):
     client = chromadb.Client()
     # На повторный запуск в той же сессии коллекция может уже существовать —
@@ -106,7 +106,7 @@ if uploaded_file is not None:
     else:
         chunks = chunk_text(text)
         st.session_state.chunks = chunks
-        build_index(chunks)
+        st.session_state.collection = build_index(chunks)
         st.success(f"Документ загружен и разбит на {len(chunks)} фрагментов. Можно задавать вопросы.")
 
 st.markdown("---")
@@ -130,7 +130,7 @@ if question:
         with st.chat_message("user"):
             st.markdown(question)
 
-        collection = get_chroma_collection()
+        collection = st.session_state.collection
         results = collection.query(query_texts=[question], n_results=3)
         top_chunks = results["documents"][0]
 
